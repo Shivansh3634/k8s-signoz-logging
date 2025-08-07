@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rolldice
+  labels:
+    app: rolldice
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rolldice
+  template:
+    metadata:
+      labels:
+        app: rolldice
+    spec:
+      containers:
+      - name: rolldice
+        image: shivansh3634/rolldice:latest
+        ports:
+        - containerPort: 3000
+        env:
+        - name: OTEL_EXPORTER_OTLP_ENDPOINT
+          value: "http://10.172.27.11:4317"
+        - name: OTEL_RESOURCE_ATTRIBUTES
+          value: "service.name=rolldice"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rolldice-service
+spec:
+  selector:
+    app: rolldice
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 3000
+  type: ClusterIP

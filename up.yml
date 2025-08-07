@@ -1,0 +1,12 @@
+- name: Deploy Helm Chart for K8sInfra
+  hosts: localhost
+  connection: local
+  become: true
+  tasks:
+    - name: Install Helm chart
+      community.kubernetes.helm:
+        name: k8sinfra
+        chart_ref: /mnt/c/Users/shiva/OneDrive/Desktop/Inclass04/k8sInfra
+        release_namespace: default
+      environment:
+        KUBECONFIG: /home/admin0/.kube/config
